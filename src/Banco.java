@@ -36,9 +36,32 @@ public class Banco {
     }
 
     public void procesarTransacciones() {
-        //TODO: procesar la transacción, modificar saldo, cambiar estado, etc - FERNANDO
-        //Usa este switch
-        // switch (this.transaccionesPendientes.peek().getEstado()) {}
+        if (transaccionesPendientes.isEmpty()) {
+            System.out.println("No hay transacciones pendientes");
+            return;
+        }
+        switch (this.transaccionesPendientes.peek().getTipo()) {
+            case "Depositar":
+                this.saldo += transaccionesPendientes.peek().getMonto();
+                transaccionesPendientes.peek().setEstado("Aprobado");
+                historial.add(transaccionesPendientes.peek());
+                transaccionesPendientes.poll();
+                break;
+            case "Retiro":
+                if(saldo >= transaccionesPendientes.peek().getMonto()) {
+                    System.out.println("Aprobado, Exito");
+                    this.saldo -= transaccionesPendientes.peek().getMonto();
+                    transaccionesPendientes.peek().setEstado("Aprobado");
+                    historial.add(transaccionesPendientes.peek());
+                    transaccionesPendientes.poll();
+                }else{
+                    System.out.println("Rechazado, Error.");
+                    transaccionesPendientes.peek().setEstado("Rechazado");
+                    historial.add(transaccionesPendientes.peek());
+                    transaccionesPendientes.poll();
+                }
+                break;
+        }
     }
 
     public void mostrarTransaccionesPendientes() {
@@ -50,8 +73,27 @@ public class Banco {
     }
 
     public void deshacerTransaccion() {
-        //TODO: deshacer lo hecho por la operación y cambiar estado - FERNANDO
+        if (historial.isEmpty()) {
+            System.out.println("No hay transacciones para deshacer");
+            return;
+        }
+        switch(historial.peek().getTipo()) {
+            case "Depositar":
+                if (historial.peek().getEstado().equals("Aprobado")){
+                    this.saldo -= historial.peek().getMonto();
+                    historial.peek().setEstado("Deshecha");
+                }else {
+                    System.out.println("Fue Rechazado");
+                }
+                break;
+            case "Retiro":
+                if (historial.peek().getEstado().equals("Aprobado")){
+                    this.saldo += historial.peek().getMonto();
+                    historial.peek().setEstado("Deshecha");
+                }else {
+                    System.out.println("Fue Rechazado");
+                }
+                break;
+        }
     }
-
-
 }

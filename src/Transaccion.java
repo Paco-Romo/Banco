@@ -17,6 +17,9 @@ public class Transaccion {
         return tipo;
     }
 
+    public String getEstado(){
+        return estado;
+    }
     public void setEstado(String estado) {
         this.estado = estado;
     }
