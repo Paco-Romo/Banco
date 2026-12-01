@@ -33,6 +33,9 @@ public class Banco {
 
     public void retirar(double valor) {
         //Todo: crear una transacción que retire dinero - Pesqueirence
+
+
+
     }
 
     public void procesarTransacciones() {
