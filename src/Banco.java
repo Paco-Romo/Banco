@@ -30,7 +30,7 @@ public class Banco {
 
     public void depositar(double valor) {
         if (valor > 0) {
-            Transaccion nuevaTransaccion = new Transaccion(this.contadorId++,"Depositar", valor);
+            Transaccion nuevaTransaccion = new Transaccion(this.contadorId++,"Deposito", valor);
             this.transaccionesPendientes.add(nuevaTransaccion);
             System.out.println("Depósito agregado a transacciones pendientes");
         } else {
@@ -39,7 +39,7 @@ public class Banco {
     }
 
     public void retirar(double valor) {
-            Transaccion nueva = new Transaccion(this.contadorId++, "Retirar", valor);
+            Transaccion nueva = new Transaccion(this.contadorId++, "Retiro", valor);
             this.transaccionesPendientes.add(nueva);
         }
 
@@ -50,11 +50,12 @@ public class Banco {
             return;
         }
         switch (this.transaccionesPendientes.peek().getTipo()) {
-            case "Depositar":
+            case "Deposito":
                 this.saldo += transaccionesPendientes.peek().getMonto();
                 transaccionesPendientes.peek().setEstado("Aprobado");
                 historial.add(transaccionesPendientes.peek());
                 transaccionesPendientes.poll();
+                System.out.println("Se procesó correctamente la transacción");
                 break;
             case "Retiro":
                 if(saldo >= transaccionesPendientes.peek().getMonto()) {
@@ -63,6 +64,7 @@ public class Banco {
                     transaccionesPendientes.peek().setEstado("Aprobado");
                     historial.add(transaccionesPendientes.peek());
                     transaccionesPendientes.poll();
+                    System.out.println("Se procesó correctamente la transacción");
                 }else{
                     System.out.println("Rechazado, Error.");
                     transaccionesPendientes.peek().setEstado("Rechazado");
@@ -74,7 +76,6 @@ public class Banco {
     }
 
     public void mostrarTransaccionesPendientes() {
-        //TODO: hacer un for que en cada transacción use el metodo imprimir - Tung Tung Zahet
         if (this.transaccionesPendientes.isEmpty()) {
             System.out.println("No hay transacciones pendientes.");
             return;
@@ -107,6 +108,7 @@ public class Banco {
                 if (historial.peek().getEstado().equals("Aprobado")){
                     this.saldo -= historial.peek().getMonto();
                     historial.peek().setEstado("Deshecha");
+                    System.out.println("Se deshizo correctamente la transacción");
                 }else {
                     System.out.println("Fue Rechazado");
                 }
@@ -115,6 +117,7 @@ public class Banco {
                 if (historial.peek().getEstado().equals("Aprobado")){
                     this.saldo += historial.peek().getMonto();
                     historial.peek().setEstado("Deshecha");
+                    System.out.println("Se deshizo correctamente la transacción");
                 }else {
                     System.out.println("Fue Rechazado");
                 }

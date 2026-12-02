@@ -32,8 +32,8 @@ public class Transaccion {
         System.out.println(
                 "Identificador: \t" + identificador +
                 "\nEstado: \t\t"+estado+
-                "\nTipo: \t\t"+tipo+
-                "\nMonto: \t\t"+monto);
+                "\nTipo: \t\t\t"+tipo+
+                "\nMonto: \t\t\t"+monto);
     }
 
 }
