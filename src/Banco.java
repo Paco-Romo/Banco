@@ -7,6 +7,7 @@ public class Banco {
 
     //Variables
     private double saldo;
+    private int contadorId = 1;
     private Stack<Transaccion> historial = new Stack<>();
     private Queue<Transaccion> transaccionesPendientes = new LinkedList<>();
 
@@ -22,13 +23,19 @@ public class Banco {
         if (this.saldo >= valor) {
             return true;
         }
-        else  {
+        else {
             return false;
         }
     }
 
     public void depositar(double valor) {
-        //Todo: crear una transacción que deposite dinero - Tung Tung Zahet
+        if (valor > 0) {
+            Transaccion nuevaTransaccion = new Transaccion(this.contadorId++,"Depositar", valor);
+            this.transaccionesPendientes.add(nuevaTransaccion);
+            System.out.println("Depósito agregado a transacciones pendientes");
+        } else {
+            System.out.println("El monto a depositar debe ser mayor a 0");
+        }
     }
 
     public void retirar(double valor) {
@@ -43,6 +50,15 @@ public class Banco {
 
     public void mostrarTransaccionesPendientes() {
         //TODO: hacer un for que en cada transacción use el metodo imprimir - Tung Tung Zahet
+        if (this.transaccionesPendientes.isEmpty()) {
+            System.out.println("No hay transacciones pendientes.");
+            return;
+        }
+
+        for (Transaccion t : this.transaccionesPendientes) {
+            t.imprimirTransaccion();
+            System.out.println("------------------------------------");
+        }
     }
 
     public void mostrarHistorial() {
@@ -52,6 +68,5 @@ public class Banco {
     public void deshacerTransaccion() {
         //TODO: deshacer lo hecho por la operación y cambiar estado - FERNANDO
     }
-
 
 }
