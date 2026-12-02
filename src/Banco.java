@@ -33,7 +33,7 @@ public class Banco {
     }
 
     public void retirar(double valor) {
-            Transaccion nueva = new Transaccion(this.contadorId++, "Retiro", valor);
+            Transaccion nueva = new Transaccion(this.contadorId++, "Retirar", valor);
             this.transaccionesPendientes.add(nueva);
         }
 
