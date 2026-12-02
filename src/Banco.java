@@ -7,6 +7,7 @@ public class Banco {
 
     //Variables
     private double saldo;
+    private int contadorId = 1;
     private Stack<Transaccion> historial = new Stack<>();
     private Queue<Transaccion> transaccionesPendientes = new LinkedList<>();
 
@@ -32,8 +33,10 @@ public class Banco {
     }
 
     public void retirar(double valor) {
-        //Todo: crear una transacción que retire dinero - Pesqueirence
-    }
+            Transaccion nueva = new Transaccion(this.contadorId++, "Retirar", valor);
+            this.transaccionesPendientes.add(nueva);
+        }
+
 
     public void procesarTransacciones() {
         if (transaccionesPendientes.isEmpty()) {
@@ -69,7 +72,14 @@ public class Banco {
     }
 
     public void mostrarHistorial() {
-        //TODO: hacer un for que en cada transacción use el metodo imprimir - Pesqueirence
+        if (this.historial.isEmpty()) {
+            System.out.println("No hay transacciones en el historial.");
+        } else {
+            for (Transaccion t : this.historial) {
+                t.imprimirTransaccion();
+                System.out.println("------------------------------------");
+            }
+        }
     }
 
     public void deshacerTransaccion() {
